@@ -1,0 +1,47 @@
+npm init -Y //configura json
+
+Instalar coisinhas:
+npm i typescript
+npm i ts-node-dev
+npm i -D @types/node
+npm i --save-dev tsconfig-paths
+
+Inicializar Typescript:
+tsc --init
+
+npm run dev
+
+ Adiciona na pasta tsconfig.json:
+ "baseUrl": "./",
+    "paths":{
+      "@config/*" : ["src/config/*"],
+      "@modules/*": ["src/modules/*"],
+      "@shared/*": ["src/shared/*"]
+    },
+    "ignoreDeprecations": "6.0",
+
+npx ts-node-dev -r tsconfig-paths/register src/shared/http/server.ts
+
+Instalar express para parte web:
+npm i express@4
+npm i express-async-errors
+npm i cors
+npm i -D @types/express
+npm i @types/cors
+
+Inicializar TypeORM:
+npm i typeorm@latest
+npm i reflect-metadata
+npm i pg
+
+Inicializar Docker:
+docker run --name postgres -e POSTGRES_PASSWORD=docker -p 5433:5432 -d postgres
+docker ps 
+docker ps -a
+docker start nomeContainer
+docker stop nomeContainer
+
+npm run migration:run
+npm run migration:generate ./src/shared/typeorm/migrations/CreateProducts
+
+
